@@ -126,6 +126,29 @@ mkdir -p src/data/geometria
 node build.js --course geometria
 ```
 
+## Note sulle lezioni senza appunti
+
+Ogni corso può avere un campo opzionale `lessonNotes` in `src/config.js`, accanto
+a `categories` e `lessons`. Le note compaiono sotto l'introduzione della pagina
+del corso e spiegano i salti di numerazione senza creare pagine vuote.
+
+```javascript
+lessonNotes: [
+  { number: 37, title: 'Esercitazione in aula', text: 'In aula sono stati svolti esercizi. Non sono disponibili registrazioni audio, foto o PDF della lezione.' },
+],
+```
+
+`number` è il numero **mostrato agli studenti**, non il numero del file interno:
+in Analisi 1, per esempio, il file `L32.js` è la Lezione 33. Titolo e spiegazione
+sono testo semplice. Le note sono ordinate per numero e non vengono incluse nel
+conteggio delle lezioni, nei collegamenti precedente/successiva o nella sitemap.
+Quando viene pubblicata una lezione con lo stesso numero, la nota si nasconde
+automaticamente. Non aggiungere motivazioni o argomenti non confermati.
+
+Le assegnazioni ai moduli restano nel campo `category` delle lezioni: prima si
+definisce il modulo in `categories`, poi si assegna l'identificatore alle lezioni.
+Anche FeyNotes Studio legge queste categorie dallo stesso file.
+
 ## Cache busting
 
 Dopo aver modificato `base.css` o `style.css`, incrementa `cssVersion` in `src/config.js` e rifai il build. Il numero di versione viene iniettato in tutti i link CSS e JS.

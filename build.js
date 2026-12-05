@@ -213,6 +213,54 @@ function validateCategories(courses = COURSES) {
   return errors;
 }
 
+// Notes describe gaps in the teaching sequence, never unpublished lesson pages.
+// Use the visible teaching number: an internal L32 may actually be "Lezione 33".
+function validateLessonNotes(courses = COURSES) {
+  const errors = [];
+  for (const [courseId, course] of Object.entries(courses)) {
+    if (course.lessonNotes === undefined) continue;
+    if (!Array.isArray(course.lessonNotes)) {
+      errors.push(`${courseId}: lessonNotes must be an array`);
+      continue;
+    }
+    const seen = new Set();
+    for (const note of course.lessonNotes) {
+      if (!note || !Number.isSafeInteger(note.number) || note.number < 1) {
+        errors.push(`${courseId}: a lesson note needs a positive integer number`);
+        continue;
+      }
+      if (seen.has(note.number)) errors.push(`${courseId}: duplicate note for lesson ${note.number}`);
+      seen.add(note.number);
+      if (typeof note.text !== 'string' || !note.text.trim()) {
+        errors.push(`${courseId}/${note.number}: a lesson note needs explanatory text`);
+      }
+      if (note.title !== undefined && typeof note.title !== 'string') {
+        errors.push(`${courseId}/${note.number}: the note title must be text`);
+      }
+    }
+  }
+  return errors;
+}
+
+function buildCourseNotes(course) {
+  const available = new Set(course.lessons.map(numeroLezione));
+  // Hide a note automatically if the corresponding lesson is later published.
+  const notes = (course.lessonNotes || []).filter(n => !available.has(n.number))
+    .slice().sort((a, b) => a.number - b.number);
+  if (!notes.length) return '';
+  const items = notes.map(note => `
+      <li id="lesson-note-${note.number}">
+        <h3>Lezione ${note.number}${note.title ? ` — ${escapeHtml(note.title)}` : ''}</h3>
+        <p>${escapeHtml(note.text)}</p>
+      </li>`).join('');
+  return `<aside class="fn-course-notes" aria-labelledby="course-notes-title">
+    <h2 id="course-notes-title">Note sulle lezioni</h2>
+    <p class="fn-course-notes-intro">La numerazione segue le lezioni svolte in aula, anche quando gli appunti non sono disponibili.</p>
+    <ul>${items}
+    </ul>
+  </aside>`;
+}
+
 // ═══════════════════════════════════════════════════════════════
 //  COURSE PAGE LAYOUT
 // ═══════════════════════════════════════════════════════════════
@@ -323,6 +371,7 @@ function buildCourseIndex(courseId) {
     YEAR_BADGE: `${course.university.split(' — ')[0]} — ${course.year}`,
     COURSE_DESCRIPTION: course.description,
     PROFESSOR: course.professor,
+    COURSE_NOTES: buildCourseNotes(course),
     CATEGORY_SECTIONS: categorySections,
     LESSON_INDEX_JSON: JSON.stringify(lessonIndex, null, 2),
     POPULATE_CALLS: populateCalls,
@@ -553,9 +602,10 @@ function main() {
   console.log('═══════════════════════════════════════');
 
   const categoryErrors = validateCategories();
-  if (categoryErrors.length) {
-    console.error('❌ Invalid categories — build aborted:');
-    for (const e of categoryErrors) console.error(`   - ${e}`);
+  const configErrors = [...categoryErrors, ...validateLessonNotes()];
+  if (configErrors.length) {
+    console.error('❌ Invalid course configuration — build aborted:');
+    for (const e of configErrors) console.error(`   - ${e}`);
     process.exit(1);
   }
 
@@ -598,7 +648,7 @@ function main() {
   console.log('✅ Build complete!');
 }
 
-module.exports = { validateCategories, resolveCourseForLesson, renderHomeCourses, themeOf, ordinaCategorie };
+module.exports = { validateCategories, validateLessonNotes, buildCourseNotes, resolveCourseForLesson, renderHomeCourses, themeOf, ordinaCategorie };
 
 if (require.main === module) {
   main();

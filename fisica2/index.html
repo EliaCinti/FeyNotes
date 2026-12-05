@@ -16,7 +16,7 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://feynotes.eliacinti.dev/fisica2/">
   <link rel="canonical" href="https://feynotes.eliacinti.dev/fisica2/">
-  <link rel="stylesheet" href="/css/base.css?v=27">
+  <link rel="stylesheet" href="/css/base.css?v=28">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
   <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
   <script type="application/ld+json">{
@@ -40,7 +40,7 @@
   }
 }</script>
   <script src="/js/theme.js"></script>
-  <script defer src="/js/support.js?v=27"></script>
+  <script defer src="/js/support.js?v=28"></script>
 </head>
 <body>
 
@@ -67,10 +67,22 @@
     <p class="fn-course-hero-meta fn-fade fn-d3">di <span class="hl">Elia Cinti</span> — Ingegneria Informatica · Simone Sanna</p>
   </div>
 
+
+
   
   <div class="fn-section fn-fade fn-d3">
     <div class="fn-section-label">// elettrostatica</div>
     <div class="fn-grid" id="elettrostatica-grid"></div>
+  </div>
+
+  <div class="fn-section fn-fade fn-d3">
+    <div class="fn-section-label">// correnti e circuiti elettrici</div>
+    <div class="fn-grid" id="correnti-e-circuiti-grid"></div>
+  </div>
+
+  <div class="fn-section fn-fade fn-d3">
+    <div class="fn-section-label">// magnetismo</div>
+    <div class="fn-grid" id="magnetismo-grid"></div>
   </div>
 
 
@@ -191,33 +203,6 @@ const LESSON_INDEX = [
     "file": "/fisica2/lezioni/L11/"
   },
   {
-    "id": "L12",
-    "num": "Lezione 12",
-    "date": "30 Ott 2026",
-    "title": "Energia del Campo Elettrostatico e Correnti Stazionarie",
-    "abstract": "Dall'energia immagazzinata in un condensatore alla densità di energia del campo elettrostatico; poi il passaggio alle cariche in movimento: intensità di corrente, velocità di deriva, vettore densità di corrente, equazione di continuità e regime stazionario.",
-    "category": "elettrostatica",
-    "file": "/fisica2/lezioni/L12/"
-  },
-  {
-    "id": "L13",
-    "num": "Lezione 13",
-    "date": "3 Nov 2026",
-    "title": "Corrente Elettrica, Equazione di Continuità e Leggi di Ohm",
-    "abstract": "Richiami su corrente e densità di corrente, derivazione dell'equazione di continuità, correnti stazionarie e campi solenoidali, la correzione di Maxwell con la corrente di spostamento, leggi di Ohm (integrali e locale), modello microscopico della conducibilità e collegamenti di resistenze.",
-    "category": "elettrostatica",
-    "file": "/fisica2/lezioni/L13/"
-  },
-  {
-    "id": "L14",
-    "num": "Lezione 14",
-    "date": "6 Nov 2026",
-    "title": "Effetto Joule e Circuiti RC",
-    "abstract": "Dissipazione di energia in un conduttore percorso da corrente (effetto Joule), generatori di tensione e forza elettromotrice, e analisi completa del circuito RC: transitorio di carica, bilancio energetico e processo di scarica.",
-    "category": "elettrostatica",
-    "file": "/fisica2/lezioni/L14/"
-  },
-  {
     "id": "L15",
     "num": "Lezione 15",
     "date": "13 Nov 2026",
@@ -227,12 +212,39 @@ const LESSON_INDEX = [
     "file": "/fisica2/lezioni/L15/"
   },
   {
+    "id": "L12",
+    "num": "Lezione 12",
+    "date": "30 Ott 2026",
+    "title": "Energia del Campo Elettrostatico e Correnti Stazionarie",
+    "abstract": "Dall'energia immagazzinata in un condensatore alla densità di energia del campo elettrostatico; poi il passaggio alle cariche in movimento: intensità di corrente, velocità di deriva, vettore densità di corrente, equazione di continuità e regime stazionario.",
+    "category": "correnti-e-circuiti",
+    "file": "/fisica2/lezioni/L12/"
+  },
+  {
+    "id": "L13",
+    "num": "Lezione 13",
+    "date": "3 Nov 2026",
+    "title": "Corrente Elettrica, Equazione di Continuità e Leggi di Ohm",
+    "abstract": "Richiami su corrente e densità di corrente, derivazione dell'equazione di continuità, correnti stazionarie e campi solenoidali, la correzione di Maxwell con la corrente di spostamento, leggi di Ohm (integrali e locale), modello microscopico della conducibilità e collegamenti di resistenze.",
+    "category": "correnti-e-circuiti",
+    "file": "/fisica2/lezioni/L13/"
+  },
+  {
+    "id": "L14",
+    "num": "Lezione 14",
+    "date": "6 Nov 2026",
+    "title": "Effetto Joule e Circuiti RC",
+    "abstract": "Dissipazione di energia in un conduttore percorso da corrente (effetto Joule), generatori di tensione e forza elettromotrice, e analisi completa del circuito RC: transitorio di carica, bilancio energetico e processo di scarica.",
+    "category": "correnti-e-circuiti",
+    "file": "/fisica2/lezioni/L14/"
+  },
+  {
     "id": "L16",
     "num": "Lezione 16",
     "date": "17 Nov 2026",
     "title": "Fenomeni Magnetici, Sorgenti del Campo Magnetico e Dipolo Magnetico",
     "abstract": "Dalla fenomenologia del magnetismo (Oersted, calamite, assenza di monopoli) alla legge di Gauss per il magnetismo, alla forza di Lorentz, alla prima legge di Laplace e alle sue applicazioni (filo finito, spira), fino alla legge di Ampère (filo, solenoide, toroide) e al momento di dipolo magnetico.",
-    "category": "elettrostatica",
+    "category": "magnetismo",
     "file": "/fisica2/lezioni/L16/"
   },
   {
@@ -241,7 +253,7 @@ const LESSON_INDEX = [
     "date": "20 Nov 2026",
     "title": "Forza magnetica, interazione tra correnti e spire",
     "abstract": "Dalla legge di Biot-Savart alla forza magnetica su un filo: campo di archi e spire, derivazione della seconda legge di Laplace, interazione fra fili paralleli e forza su una spira rettangolare.",
-    "category": "elettrostatica",
+    "category": "magnetismo",
     "file": "/fisica2/lezioni/L17/"
   },
   {
@@ -250,7 +262,7 @@ const LESSON_INDEX = [
     "date": "24 Nov 2026",
     "title": "La Legge di Ampère, il Teorema di Stokes e le Equazioni di Maxwell per la Magnetostatica",
     "abstract": "Dalla circuitazione del campo magnetico alla legge di Ampère in forma integrale: correnti concatenate, orientazione e regola della mano destra. Strategia della linea amperiana e applicazioni (filo indefinito, cilindro conduttore). Rotore, densità di corrente e teorema di Stokes per arrivare alla forma locale $\\nabla \\times \\vec{B} = \\mu_0 \\vec{J}$ e al riepilogo delle quattro equazioni di Maxwell per campi stazionari.",
-    "category": "elettrostatica",
+    "category": "magnetismo",
     "file": "/fisica2/lezioni/L18/"
   },
   {
@@ -259,7 +271,7 @@ const LESSON_INDEX = [
     "date": "27 Nov 2026",
     "title": "Applicazioni della Legge di Ampère, il Solenoide e l'Origine Microscopica del Campo Magnetico",
     "abstract": "Applichiamo la legge di Ampère a distribuzioni di corrente ad alta simmetria (filo cilindrico spesso, solenoide ideale infinito), poi usiamo il principio di sovrapposizione su una geometria composta e risaliamo al campo generato da una singola carica in moto.",
-    "category": "elettrostatica",
+    "category": "magnetismo",
     "file": "/fisica2/lezioni/L19/"
   },
   {
@@ -268,7 +280,7 @@ const LESSON_INDEX = [
     "date": "1 Dic 2026",
     "title": "Campo magnetico, forza di Lorentz e momento magnetico di una spira",
     "abstract": "Campi di una carica in moto, traiettorie delle particelle in un campo magnetico uniforme, forze sui fili percorsi da corrente e momento torcente sulle spire. Applicazioni al motore elettrico e al magnetismo della materia.",
-    "category": "elettrostatica",
+    "category": "magnetismo",
     "file": "/fisica2/lezioni/L20/"
   }
 ];
@@ -295,6 +307,8 @@ function populateGrid(gridId, category) {
 }
 
 populateGrid('elettrostatica-grid', 'elettrostatica');
+populateGrid('correnti-e-circuiti-grid', 'correnti-e-circuiti');
+populateGrid('magnetismo-grid', 'magnetismo');
 
 document.querySelectorAll('.fn-card-title, .fn-card-abstract').forEach(el => {
   const html = el.innerHTML;

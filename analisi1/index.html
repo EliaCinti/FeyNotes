@@ -16,7 +16,7 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://feynotes.eliacinti.dev/analisi1/">
   <link rel="canonical" href="https://feynotes.eliacinti.dev/analisi1/">
-  <link rel="stylesheet" href="/css/base.css?v=27">
+  <link rel="stylesheet" href="/css/base.css?v=28">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
   <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
   <script type="application/ld+json">{
@@ -40,7 +40,7 @@
   }
 }</script>
   <script src="/js/theme.js"></script>
-  <script defer src="/js/support.js?v=27"></script>
+  <script defer src="/js/support.js?v=28"></script>
 </head>
 <body>
 
@@ -66,6 +66,25 @@
     <p class="fn-course-hero-sub fn-fade fn-d2">Le lezioni di Analisi Matematica 1: definizioni, teoremi con dimostrazione, grafici di ogni funzione studiata, esercizi svolti e proposti.</p>
     <p class="fn-course-hero-meta fn-fade fn-d3">di <span class="hl">Elia Cinti</span> — Ingegneria Informatica · Vincenzo Morinelli</p>
   </div>
+
+<aside class="fn-course-notes" aria-labelledby="course-notes-title">
+    <h2 id="course-notes-title">Note sulle lezioni</h2>
+    <p class="fn-course-notes-intro">La numerazione segue le lezioni svolte in aula, anche quando gli appunti non sono disponibili.</p>
+    <ul>
+      <li id="lesson-note-32">
+        <h3>Lezione 32</h3>
+        <p>Gli appunti di questa lezione non sono presenti sul sito.</p>
+      </li>
+      <li id="lesson-note-34">
+        <h3>Lezione 34</h3>
+        <p>Gli appunti di questa lezione non sono presenti sul sito.</p>
+      </li>
+      <li id="lesson-note-37">
+        <h3>Lezione 37 — Esercitazione in aula</h3>
+        <p>In aula sono stati svolti esercizi. Non sono disponibili registrazioni audio, foto o PDF della lezione, quindi gli appunti non sono presenti sul sito.</p>
+      </li>
+    </ul>
+  </aside>
 
   
   <div class="fn-section fn-fade fn-d3">
@@ -94,8 +113,18 @@
   </div>
 
   <div class="fn-section fn-fade fn-d3">
+    <div class="fn-section-label">// continuità</div>
+    <div class="fn-grid" id="continuita-grid"></div>
+  </div>
+
+  <div class="fn-section fn-fade fn-d3">
     <div class="fn-section-label">// derivate e studio di funzione</div>
     <div class="fn-grid" id="derivate-grid"></div>
+  </div>
+
+  <div class="fn-section fn-fade fn-d3">
+    <div class="fn-section-label">// de L’Hôpital, Taylor e applicazioni</div>
+    <div class="fn-grid" id="taylor-grid"></div>
   </div>
 
   <div class="fn-section fn-fade fn-d3">
@@ -333,7 +362,7 @@ const LESSON_INDEX = [
     "date": "2 Nov 2026",
     "title": "Asintoti, Continuità e Classificazione delle Discontinuità",
     "abstract": "Introduciamo gli asintoti orizzontali, obliqui e verticali, con le formule per i coefficienti $m$ e $q$ e un approccio alternativo basato sul comportamento asintotico. Passiamo poi alla continuità di una funzione in un punto, alla permanenza del segno, all'algebra delle funzioni continue e infine alla classificazione dei punti di discontinuità (eliminabile, di salto, di seconda specie) con il prolungamento per continuità.",
-    "category": "limiti di funzioni",
+    "category": "continuita",
     "file": "/analisi1/lezioni/L24/"
   },
   {
@@ -342,7 +371,7 @@ const LESSON_INDEX = [
     "date": "4 Nov 2026",
     "title": "Teorema degli Zeri e Teorema di Weierstrass",
     "abstract": "Due teoremi fondamentali sulle funzioni continue: l'esistenza di uno zero quando la funzione cambia segno agli estremi di un intervallo, e l'esistenza di massimo e minimo assoluti su un intervallo chiuso e limitato. Entrambi dimostrati con successioni, Bolzano-Weierstrass e teorema ponte, e analizzati ipotesi per ipotesi con controesempi.",
-    "category": "limiti di funzioni",
+    "category": "continuita",
     "file": "/analisi1/lezioni/L25/"
   },
   {
@@ -405,7 +434,7 @@ const LESSON_INDEX = [
     "date": "16 Nov 2026",
     "title": "Il Teorema di De L'Hôpital e la Formula di Taylor",
     "abstract": "Introduciamo il teorema di De L'Hôpital per le forme indeterminate $\\frac{0}{0}$ e $\\frac{\\infty}{\\infty}$: prima l'idea intuitiva via sviluppi al primo ordine, poi l'enunciato generale, le trappole e il confronto con gli sviluppi di Taylor. Lo usiamo quindi come strumento teorico per stimare il resto di Taylor e per dimostrare la formula di Taylor con resto di Peano al secondo ordine (la parabola osculatrice).",
-    "category": "derivate",
+    "category": "taylor",
     "file": "/analisi1/lezioni/L32/"
   },
   {
@@ -414,7 +443,7 @@ const LESSON_INDEX = [
     "date": "19 Nov 2026",
     "title": "Sviluppi di Taylor: funzioni elementari e calcolo di limiti",
     "abstract": "Richiamo del Teorema di Taylor con resto di Peano, calcolo degli sviluppi di Maclaurin delle funzioni elementari (esponenziale, seno, coseno, funzioni iperboliche), riepilogo degli sviluppi notevoli e applicazione sistematica al calcolo di limiti in forma indeterminata.",
-    "category": "derivate",
+    "category": "taylor",
     "file": "/analisi1/lezioni/L33/"
   },
   {
@@ -423,7 +452,7 @@ const LESSON_INDEX = [
     "date": "30 Nov 2026",
     "title": "Applicazioni di Taylor: studio locale, approssimazioni e irrazionalità di e",
     "abstract": "Il criterio delle derivate successive per classificare i punti stazionari, il resto di Lagrange per stimare gli errori e la dimostrazione dell'irrazionalità di e. Esercizi su sviluppi di funzioni composte e calcolo di limiti.",
-    "category": "derivate",
+    "category": "taylor",
     "file": "/analisi1/lezioni/L34/"
   }
 ];
@@ -454,7 +483,9 @@ populateGrid('funzioni e successioni-grid', 'funzioni e successioni');
 populateGrid('induzione e coefficiente binomiale-grid', 'induzione e coefficiente binomiale');
 populateGrid('limiti di successioni-grid', 'limiti di successioni');
 populateGrid('limiti di funzioni-grid', 'limiti di funzioni');
+populateGrid('continuita-grid', 'continuita');
 populateGrid('derivate-grid', 'derivate');
+populateGrid('taylor-grid', 'taylor');
 
 document.querySelectorAll('.fn-card-title, .fn-card-abstract').forEach(el => {
   const html = el.innerHTML;
