@@ -721,6 +721,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://feynotes.eliacinti.dev/analisi1/lezioni/L35/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://feynotes.eliacinti.dev/fisica2/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -842,6 +848,12 @@
   <url>
     <loc>https://feynotes.eliacinti.dev/fisica2/lezioni/L20/</loc>
     <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://feynotes.eliacinti.dev/fisica2/lezioni/L21/</loc>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
