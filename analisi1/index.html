@@ -128,7 +128,12 @@
   </div>
 
   <div class="fn-section fn-fade fn-d3">
-    <div class="fn-upcoming"><span class="fn-upcoming-label">In arrivo</span> integrali · numeri complessi · equazioni differenziali</div>
+    <div class="fn-section-label">// integrali</div>
+    <div class="fn-grid" id="integrali-grid"></div>
+  </div>
+
+  <div class="fn-section fn-fade fn-d3">
+    <div class="fn-upcoming"><span class="fn-upcoming-label">In arrivo</span> numeri complessi · equazioni differenziali</div>
   </div>
 
 
@@ -357,15 +362,6 @@ const LESSON_INDEX = [
     "file": "/analisi1/lezioni/L23/"
   },
   {
-    "id": "L35",
-    "num": "Lezione 38",
-    "date": "3 Dic 2026",
-    "title": "Introduzione all'integrale di Riemann",
-    "abstract": "Dall'idea geometrica di approssimare un'area con rettangoli alla definizione formale di integrale di Riemann: partizioni, somme superiori e inferiori, monotonia rispetto al raffinamento, criterio di integrabilità, un controesempio di funzione non integrabile e le proprietà fondamentali dell'integrale.",
-    "category": "limiti di funzioni",
-    "file": "/analisi1/lezioni/L35/"
-  },
-  {
     "id": "L24",
     "num": "Lezione 24",
     "date": "2 Nov 2026",
@@ -463,6 +459,15 @@ const LESSON_INDEX = [
     "abstract": "Il criterio delle derivate successive per classificare i punti stazionari, il resto di Lagrange per stimare gli errori e la dimostrazione dell'irrazionalità di e. Esercizi su sviluppi di funzioni composte e calcolo di limiti.",
     "category": "taylor",
     "file": "/analisi1/lezioni/L34/"
+  },
+  {
+    "id": "L35",
+    "num": "Lezione 38",
+    "date": "3 Dic 2026",
+    "title": "Introduzione all'integrale di Riemann",
+    "abstract": "Dall'idea geometrica di approssimare un'area con rettangoli alla definizione formale di integrale di Riemann: partizioni, somme superiori e inferiori, monotonia rispetto al raffinamento, criterio di integrabilità, un controesempio di funzione non integrabile e le proprietà fondamentali dell'integrale.",
+    "category": "integrali",
+    "file": "/analisi1/lezioni/L35/"
   }
 ];
 
@@ -495,6 +500,7 @@ populateGrid('limiti di funzioni-grid', 'limiti di funzioni');
 populateGrid('continuita-grid', 'continuita');
 populateGrid('derivate-grid', 'derivate');
 populateGrid('taylor-grid', 'taylor');
+populateGrid('integrali-grid', 'integrali');
 
 document.querySelectorAll('.fn-card-title, .fn-card-abstract').forEach(el => {
   const html = el.innerHTML;
