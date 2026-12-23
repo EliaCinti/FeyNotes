@@ -371,6 +371,7 @@ function buildCourseIndex(courseId) {
     YEAR_BADGE: `${course.university.split(' — ')[0]} — ${course.year}`,
     COURSE_DESCRIPTION: course.description,
     PROFESSOR: course.professor,
+    COURSE_AVAILABILITY: courseAvailability(course),
     COURSE_NOTES: buildCourseNotes(course),
     CATEGORY_SECTIONS: categorySections,
     LESSON_INDEX_JSON: JSON.stringify(lessonIndex, null, 2),
@@ -498,6 +499,17 @@ function countLabel(course) {
   return count === 1 ? `1 ${unitSingular}` : `${count} ${unitPlural}`;
 }
 
+function courseAvailability(course, includeNumber = true) {
+  const count = course.lessons.length;
+  let label = `${countLabel(course)} ${count === 1 ? 'disponibile' : 'disponibili'}`;
+  const numbers = course.lessons.map(numeroLezione).filter(Number.isFinite);
+  const last = numbers.length ? Math.max(...numbers) : 0;
+  if (includeNumber && last > count) {
+    label += ` · numerazione fino alla ${(course.lessonLabel || 'Lezione').toLowerCase()} ${last}`;
+  }
+  return label;
+}
+
 function renderHomeCourses(courses = COURSES) {
   const inHome = Object.values(courses).filter(c => c.anno && c.semestre);
   const anni = [...new Set(inHome.map(c => c.anno))].sort((a, b) => a - b);
@@ -518,7 +530,7 @@ function renderHomeCourses(courses = COURSES) {
                  `                    <div class="fn-course-name">${escapeHtml(c.name)}</div>`,
                  `                    <div class="fn-course-prof">${escapeHtml(prof)}</div>`,
                  '                    <div class="fn-course-meta">',
-                 `                        <span class="fn-course-count">${countLabel(c)}</span>`,
+                 `                        <span class="fn-course-count">${escapeHtml(courseAvailability(c, false))}</span>`,
                  '                        <span class="fn-course-arrow">&rarr;</span>',
                  '                    </div>',
                  '                </a>');
@@ -648,7 +660,7 @@ function main() {
   console.log('✅ Build complete!');
 }
 
-module.exports = { validateCategories, validateLessonNotes, buildCourseNotes, resolveCourseForLesson, renderHomeCourses, themeOf, ordinaCategorie };
+module.exports = { validateCategories, validateLessonNotes, buildCourseNotes, courseAvailability, resolveCourseForLesson, renderHomeCourses, themeOf, ordinaCategorie };
 
 if (require.main === module) {
   main();

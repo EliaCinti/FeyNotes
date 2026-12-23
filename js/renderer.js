@@ -139,6 +139,18 @@ function renderLesson(lesson) {
   });
 }
 
+function renderBoxContent(sec) {
+  let html = sec.content || '';
+  for (const sub of sec.subsections || []) {
+    if (sub.subtitle) html += `<h4>${sub.subtitle}</h4>`;
+    html += sub.content || '';
+    for (const equation of sub.equations || []) {
+      html += `<div class="katex-display" data-katex-display="${escapeAttr(equation)}"></div>`;
+    }
+  }
+  return html + (sec.extra_content || '');
+}
+
 function isFigureOnlySection(sec) {
   return sec.type === 'section' && !String(sec.title || '').trim() && !sec.icon &&
     /^\s*<figure\b[\s\S]*<\/figure>\s*$/.test(sec.content || '');
@@ -164,7 +176,7 @@ function renderSection(sec) {
       h += `<div class="content-section" id="${id}">
         <div class="alert-box">
           <div class="ab-title">${sec.title}</div>
-          ${sec.content}
+          ${renderBoxContent(sec)}
         </div>
       </div>`;
       break;
@@ -173,7 +185,7 @@ function renderSection(sec) {
       h += `<div class="content-section" id="${id}">
         <div class="note-box">
           <h3>${sec.title}</h3>
-          ${sec.content}
+          ${renderBoxContent(sec)}
         </div>
       </div>`;
       break;
@@ -182,7 +194,7 @@ function renderSection(sec) {
       h += `<div class="content-section" id="${id}">
         <div class="alert-box" style="background: #1a1528; border-color: #7B5EA7;">
           <div class="ab-title" style="color: #c4a6e8;">${sec.title}</div>
-          ${sec.content}
+          ${renderBoxContent(sec)}
         </div>
       </div>`;
       break;
@@ -229,7 +241,7 @@ function renderSection(sec) {
       h += `<div class="content-section" id="${id}">
         <div class="integrazione-box">
           <h3>${sec.title || 'Integrazione — non detto dal docente'}</h3>
-          ${sec.content || ''}
+          ${renderBoxContent(sec)}
         </div>
       </div>`;
       break;
